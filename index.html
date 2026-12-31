@@ -12,7 +12,7 @@
 <title>每日待辦</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#15171f);--ink:light-dark(#171a2b,#f1f2f7);--soft:light-dark(#eceef3,#292d3a);--mute:light-dark(#555b70,#b0b6c8);
---sun:light-dark(#ffd44d,#eec03a);--sky:light-dark(#bfe3f7,#1d4a66);--night:light-dark(#23284f,#0c0f26);--health:#f2674a;--money:#2f7de0;--work:#8a5bd6}
+--sun:light-dark(#ffd44d,#eec03a);--sky:light-dark(#bfe3f7,#1d4a66);--night:light-dark(#23284f,#0c0f26);--meal:var(--sky);--bedc:light-dark(#11142f,#070918);--now:#d2401a;--nowt:#fff;--health:#f2674a;--money:#2f7de0;--work:#8a5bd6}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;padding-bottom:84px;overflow-x:clip}
@@ -21,7 +21,7 @@ h1{font-size:34px;line-height:1.15;margin:0}h2{font-size:23px;margin:0 0 10px}h3
 small{font-size:15px;color:var(--mute);display:block}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
 :focus-visible{outline:3px solid var(--money);outline-offset:2px}
-.sun{background:var(--sun);color:#171a2b}.sun small{color:#4d4115}.sky{background:var(--sky)}.sky small{color:inherit}
+.sun{background:var(--sun);color:#171a2b}.sun small{color:color-mix(in srgb,#171a2b 80%,var(--sun))}.sky{background:var(--sky)}.sky small{color:inherit}
 .night{background:var(--night);color:#f3f4ff}.night small{color:#c3c8ea}
 .row{display:flex;align-items:center;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}
 .chk{flex:1;display:flex;gap:13px;align-items:center;text-align:start;padding:11px 0;min-height:54px}
@@ -38,8 +38,15 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;backgroun
 .add input::placeholder,textarea::placeholder{color:inherit;opacity:.7}
 .add button{min-height:48px;padding:0 18px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700}
 .sun .add button{background:#171a2b;color:#fff}.night .on .box::after{border-color:var(--night)}.sky .on .box::after{border-color:var(--sky)}
+/* 時間軸 */
+.tl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding-inline-start:max(12px,calc(50vw - 306px))}
+.rail{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;margin:-22px 0;padding-top:33px;text-align:center}
+.rail::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:color-mix(in srgb,currentColor 30%,transparent)}
+.rail b,.rail .nw{position:relative;font-size:17px;line-height:1.25;padding:3px 0;background:var(--here)}
+.rail .nw{background:var(--now);color:var(--nowt);font-weight:700;font-size:16px;border-radius:8px;padding:3px 5px}
+.tl.sky{--here:var(--sky)}.tl.day{--here:var(--bg)}.tl.meal{--here:var(--meal);background:var(--meal)}.tl.night{--here:var(--night)}.tl.bed{--here:var(--bedc)}
 .fold{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0;text-align:start}.fold b{flex:1;font-size:23px}.fold svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fold[aria-expanded=true] svg{transform:rotate(180deg)}
-.bed{background:#10132e;color:#f3f4ff;color-scheme:dark}.bed small{color:#c3c8ea}.bed .fin{background:#ffd44d;color:#171a2b;margin-top:0}
+.bed{background:var(--bedc);color:#f3f4ff;color-scheme:dark}.bed small{color:#c3c8ea}.bed .fin{background:var(--sun);color:#171a2b;margin-top:0}
 #setup{padding:32px max(18px,calc(50vw - 300px))}#setup input{width:100%;min-height:52px;padding:10px 14px;border:2px solid currentColor;border-radius:14px;background:transparent;margin:14px 0}
 #msg{background:#dc2f2f;color:#fff;padding:12px 18px;font-size:16px;text-align:center}
 .fin{width:100%;min-height:58px;margin-top:18px;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:700;font-size:20px}
@@ -294,7 +301,10 @@ const tag=i=>i.c?`<small class="tag" style="--c:var(${C[i.c][1]})">${C[i.c][0]}$
 const next=c=>`<h3>接下來要完成</h3>`+P('next').filter(i=>i.c===c).map(i=>row(i.id==='pose'?{...i,s:pose()?.t||'全部學完了'}:i,1)).join('');
 const row=(i,p)=>`<div class="row"><button class="chk ${dn(i)?'on':''}" data-k="${i.id}" aria-pressed="${!!dn(i)}"><span class="box"></span><span><span class="t">${e(i.t)}</span>${i.s?`<small>${e(i.s)}</small>`:''}${p===1?`<small>${e(i.w||'')}</small>`:tag(i)}</span></button>${i.plan||!/^(focus|misc)$/.test(i.home)?'':`<button class="x" data-x="${i.id}" aria-label="刪除${e(i.t)}">×</button>`}</div>`;
 const big=a=>`<div class="big">${a.map(i=>`<button class="${dn(i)?'on':''}" data-k="${i.id}" aria-pressed="${!!dn(i)}">${e(i.t)}</button>`).join('')}</div>`;
-const fold=(k,t,a,body)=>{const o=!!S.open?.[k],n=a.filter(dn).length;return `<button class="fold" data-f="${k}" aria-expanded="${o}"><b>${t}</b><span>${n===a.length?'完成':n+'／'+a.length}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>${o?body:''}`};
+const TL=['早上','白天','晚上','睡前'],cur=()=>{const h=new Date().getHours()+new Date().getMinutes()/60;return h<3||h>=21?3:h<11?0:h<17.5?1:2};
+const isOpen=k=>S.open?.[k]??({am:0,pm:2}[k]===cur());
+const seg=(p,cls,body,t=1)=>{const c=cur();return `<section class="b tl ${cls} ${p===c?'now':p<c?'gone':''}" ${p===c&&t?'aria-current="time"':''}><div class="rail" >${t?`<b>${TL[p]}</b>${p===c?'<span class="nw">現在</span>':''}`:''}</div><div class="tb">${body}</div></section>`};
+const fold=(k,t,a,body)=>{const o=isOpen(k),n=a.filter(dn).length;return `<button class="fold" data-f="${k}" aria-expanded="${o}"><b>${t}</b><span>${n===a.length?'完成':n+'／'+a.length}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>${o?body:''}`};
 const add=(k,p)=>`<form class="add" data-a="${k}"><input id="in-${k}" aria-label="${p}" placeholder="${p}" value="${e(S.d['in-'+k]||'')}"><button>加入</button></form>`;
 const its=()=>list('items').filter(show).sort((a,b)=>(a.o||0)-(b.o||0)),H=k=>its().filter(i=>i.home===k&&(!i.day||i.day<=today())),P=k=>its().filter(i=>i.plan===k);
 const head=(t,s)=>`<section class="b sun"><h1>${t}</h1><small>${s}</small></section>`;
@@ -305,11 +315,11 @@ const exGoal=()=>DATA.app.get('plan')?.h?.ex||0;
 const eng=()=>list('days').filter(d=>d.done?.includes('w1')).length/2;
 const pages=[
 ()=>{const f=H('focus');return `<section class="b sun"><small id="sync">${store.status()}</small><h1>${md(today())} 週${'日一二三四五六'[new Date(today()+'T12:00').getDay()]}</h1><h2 style="margin-top:18px">今天重點</h2>${f.map(i=>row(i)).join('')}${f.length<2?add('focus','再加一件，最多兩件'):''}</section>
-<section class="b sky">${rise()}${fold('am','晨間固定項目',H('am'),am())}</section>
-<section class="b" aria-label="其他事項">${nap()}${H('misc').map(i=>i.id==='pose'?poseRow(i):row(i)).join('')}${add('misc','新增事項')}</section>
-<section class="b sky">${diet()}</section>
-<section class="b night">${fold('pm','晚間固定項目',pm(),pm().map(i=>row(i)).join(''))}</section>
-<section class="b bed" aria-label="上床">${bed()}</section>`},
+${seg(0,'sky',`${rise()}${fold('am','晨間固定項目',H('am'),am())}`)}
+${seg(1,'day',`${nap()}${H('misc').map(i=>i.id==='pose'?poseRow(i):row(i)).join('')}${add('misc','新增事項')}`)}
+${seg(1,'meal',diet(),0)}
+${seg(2,'night',fold('pm','晚間固定項目',pm(),pm().map(i=>row(i)).join('')))}
+${seg(3,'bed',bed())}`},
 ()=>head('年度計畫','2027 年進度')+`<section class="b"><h2>目前進度</h2>
 ${areas()}</section>
 <section class="b sky"><h2>十五分鐘小任務</h2><p>有空檔就挑一個</p>${big(P('q'))}</section>`,
@@ -351,7 +361,7 @@ if($('clock').textContent!==String(t))$('clock').textContent=t;
 const rp=x.k?`第 ${Math.min(x.k,Math.floor((x.w-R.left)/(x.w/x.k))+1)}／${x.k} 次`:x.ph?x.ph[x.w-R.left<(x.at||x.w/2)?0:1]:x.s||(x.y==='做'?'跟著時間做':'');if($('rep').textContent!==rp)$('rep').textContent=rp;
 if(x.ph&&!R.pause&&said!=='h'&&(q=>q>=0&&q<1)(x.w-R.left-(x.at||x.w/2))){said='h';ring('swap')}
 if(!R.pause&&l<=3&&l>0&&l!==said){said=l;beep(880,.12,0,.6);buzz([[0,.08,0]])}}
-let shown=today();setInterval(()=>{tick();if(shown!==today()){shown=today();S.d={};refresh()}},150);
+let shown=today(),seen=cur();setInterval(()=>{tick();if(seen!==cur()){seen=cur();S.open={};refresh()}if(shown!==today()){shown=today();S.d={};refresh()}},150);
 document.addEventListener('focusout',()=>setTimeout(()=>{if(stale)refresh()},400));
 const choose=el=>{const k=el.dataset.b;S.pick={k,t:(k[0]==='1'?'背面 ':'正面 ')+el.dataset.l,f:[],lv:1};S.d['in-pain']='';draw();document.querySelector('[data-feel]').focus({preventScroll:true})};
 const near=ev=>{for(let r=0;r<22;r+=5)for(let a=0;a<6.28;a+=.785){const el=document.elementFromPoint(ev.clientX+r*Math.cos(a),ev.clientY+r*Math.sin(a));if(el?.dataset?.b)return el}};
@@ -399,7 +409,7 @@ else if(d.px)put('pain',d.px,null);
 else if(d.x)put('items',d.x,null);
 else if(d.n)put('notes',d.n,null);
 else if(d.m){const[k,s]=d.m.split(':'),st=N.find(n=>n[0]===k)[3];v=day()[k];setDay({[k]:v==null&&k==='sleep'?7:Math.max(0,Math.round(((v||0)+s*st)*10)/10)})}
-else if(d.f)S.open={...S.open,[d.f]:!S.open?.[d.f]};
+else if(d.f)S.open={...S.open,[d.f]:!isOpen(d.f)};
 else return;
 const q=['diet','k','m','t','f','feel','lv','ok','c','min','eo','st','cf','pool'].map(a=>d[a]&&`[data-${a}="${d[a]}"]`).find(Boolean);draw();if(q)document.querySelector(q)?.focus({preventScroll:true})});
 document.addEventListener('input',ev=>{const I=ev.target.id;S.d[I]=ev.target.value;if(I.startsWith('sw-')){document.querySelectorAll('[data-a=swim] input').forEach(x=>x.setCustomValidity(''));$('sw-pace').textContent=swPace()}});
