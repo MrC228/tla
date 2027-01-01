@@ -72,7 +72,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;backgroun
 .maps .l1 path:not(.sh){fill:#ffc14d}.maps .l2 path:not(.sh){fill:#ff8a3c}.maps .l3 path:not(.sh){fill:#dc2f2f}.maps .sel path:not(.sh){fill:#3f8ff2}
 .maps .hd path:not(.sh){stroke:#3a4a63;stroke-width:3.5;stroke-linejoin:round}
 .maps .fc{pointer-events:none;fill:#3a4a63}.maps .fc path{fill:none;stroke:#3a4a63;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.maps.big{display:block}.lr{display:flex;justify-content:space-between;max-width:460px;margin:4px auto 0;padding:0 14%}.zb{display:flex;gap:8px;max-width:460px;margin:0 auto 12px}.zb button{flex:1;min-height:48px;padding:0 4px}
+.maps.big{display:block}.lr{display:flex;justify-content:space-between;max-width:460px;margin:4px auto 0;padding:0 14%}.zt{display:flex;align-items:center;justify-content:center;gap:12px;min-height:48px;margin-bottom:8px;font-size:16px}.zt .ok{min-height:48px;padding:0 20px}.maps svg.near{touch-action:none;cursor:grab;border-radius:14px;outline:3px solid color-mix(in srgb,currentColor 35%,transparent)}.zb{display:flex;gap:8px;max-width:460px;margin:0 auto 12px}.zb button{flex:1;min-height:48px;padding:0 4px}
 .sheet{position:fixed;inset:auto 0 calc(66px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:3px solid var(--ink);border-radius:22px 22px 0 0;padding:14px max(18px,calc(50vw - 300px)) 16px;max-height:75vh;overflow:auto}
 .sheet h2{display:flex;align-items:center;justify-content:space-between;margin:0}.sheet h3{margin:8px 0 6px}.bar1{display:flex;align-items:center;gap:10px;padding-block:10px}.bar1 div{flex:1}.bar1 .fin{width:auto;margin:0;padding:0 22px;flex:none}.bar1 .pk{margin:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk{margin:0 0 6px;max-height:3em;overflow:auto}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:46px;padding:0 16px;border:2px solid currentColor;border-radius:23px}.chips .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -83,7 +83,6 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;backgroun
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.two figure{margin:0;text-align:center;color:#171a2b}.two img{width:100%;height:auto;max-height:200px;object-fit:contain;display:block}.two figcaption{font-size:16px}.two.wide{padding:8px}.two.runpic{height:min(24vh,220px);width:min(100vw - 40px,460px);max-width:none;margin:auto}.two.runpic figure{height:100%;display:flex;flex-direction:column}.two.runpic img{flex:1;min-height:0;height:0}.how{font-size:17px;padding-bottom:12px}.run .how{font-size:17px;line-height:1.45;max-width:460px;margin:0 auto;padding:0}.run.rest .rep:empty{display:none}
 .val .t2{width:66px}[data-a=swim] .val>span:last-child{width:auto;min-width:28px;white-space:nowrap}.val input[type=date]{width:auto;font-size:18px}.val #sw-note{text-align:start}
 .poses{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.poses figure{margin:0;text-align:center}.poses img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--soft);border-radius:14px}
-.bag{margin-top:18px}.bs{border-top:1px solid var(--soft)}.bs .fold b{font-size:19px}.bs .row{padding-inline-start:6px}
 nav{position:fixed;inset:auto 0 0;display:flex;justify-content:center;background:var(--bg);border-top:1px solid var(--soft);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav button{flex:1;max-width:124px;min-height:66px;font-size:14px;padding:6px 0;color:var(--mute)}nav svg{display:block;margin:0 auto 3px;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav [aria-current]{color:var(--ink);font-weight:700}nav [aria-current] svg{fill:var(--sun)}
@@ -94,7 +93,6 @@ nav [aria-current]{color:var(--ink);font-weight:700}nav [aria-current] svg{fill:
 <main id="app"></main>
 <div id="run"></div>
 <nav id="nav" aria-label="頁面"></nav>
-<script src="bag.js"></script>
 <script>
 {
 const C={h:['健康','--health'],m:['財務','--money'],w:['職涯','--work']};
@@ -273,11 +271,12 @@ const level=k=>Math.max(0,...list('pain').filter(x=>(x.k===k||k.startsWith(x.k+'
 const picked=k=>!!S.pick?.a.some(x=>x.k===k);
 const HEAD={"f":[["mu","M301.5 154.5C315.0 154.5 315.0 187.0 301.5 187.0C288.0 187.0 288.0 154.5 301.5 154.5Z"],["mu","M426.5 154.5C440.0 154.5 440.0 187.0 426.5 187.0C413.0 187.0 413.0 154.5 426.5 154.5Z"],["mu","M364.0 83.2C406.5 83.2 426.5 113.2 425.2 153.2C424.0 203.2 397.8 248.2 364.0 248.2C330.2 248.2 304.0 203.2 302.8 153.2C301.5 113.2 321.5 83.2 364.0 83.2Z"]],"b":[["mu","M1021.2 158.2C1034.7 158.2 1034.7 190.8 1021.2 190.8C1007.7 190.8 1007.7 158.2 1021.2 158.2Z"],["mu","M1146.2 158.2C1159.7 158.2 1159.7 190.8 1146.2 190.8C1132.7 190.8 1132.7 158.2 1146.2 158.2Z"],["mu","M1083.7 87.0C1126.2 87.0 1146.2 117.0 1144.9 157.0C1143.7 202.0 1121.2 232.0 1083.7 232.0C1046.2 232.0 1023.7 202.0 1022.5 157.0C1021.2 117.0 1041.2 87.0 1083.7 87.0Z"]],"x":""};
 const HALF=['上半身','下半身'],SIDE=['正面','背面'];
+const NK=2.6,vbox=(v,z)=>{const x=v?763:43,[a,b,w,h]=z?[x+107,633,428,717]:[x,62,642,762],f=S.zoom?.f;if(!f)return [a,b,w,h].join(' ');const W=w/NK,H=h/NK,lim=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));f[0]=lim(f[0],a+W/2,a+w-W/2);f[1]=lim(f[1],b+H/2,b+h-H/2);return [f[0]-W/2,f[1]-H/2,W,H].map(n=>n.toFixed(1)).join(' ')};
 const body=(v,z)=>{const big=z!=null,x=v?763:43,id=`bd${v}${big?z:'a'}`;
 const part=([k,t,l,c],i)=>{const sl=picked(k);return `<g class="l${level(k)} ${sl?'sel':''} ${k.includes('head')?'hd':''}" ${big?`data-b="${k}" data-l="${t}" role="button" tabindex="0" aria-pressed="${sl}" aria-label="${SIDE[v]}${t}"`:''} ${c?`clip-path="url(#${id}-${i})"`:''}>${(k.includes('head')?HEAD[v?'b':'f']:l.map(n=>['mu',BP[v][n]])).map(([c,d])=>`<path class="${c}" d="${d}"/>`+(big?`<path class="sh" d="${d}" fill="url(#${id}-g)"/>`:'')).join('')}</g>`};
-return `<svg viewBox="${!big?`${x} 62 642 1288`:z?`${x+107} 633 428 717`:`${x} 62 642 762`}" ${big?'data-map':`data-zoom="${v}" role="button" tabindex="0" aria-label="放大${SIDE[v]}"`}><defs>${BQ[v].map((q,i)=>q[3]?`<clipPath id="${id}-${i}"><rect x="${q[3][0]}" y="${q[3][1]}" width="${q[3][2]}" height="${q[3][3]}"/></clipPath>`:'').join('')}<linearGradient id="${id}-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#12233f" stop-opacity=".28"/></linearGradient><clipPath id="${id}-n"><rect x="${x}" y="238" width="642" height="1130"/></clipPath></defs><path class="base" d="M${x+284} 200h75v60h-75z"/><path class="base" d="${BW[v]}" clip-path="url(#${id}-n)"/>${BQ[v].map(part).join('')}${v?'':`<g class="fc">${HEAD.x}</g>`}</svg>`};
+return `<svg viewBox="${big?vbox(v,z):`${x} 62 642 1288`}" ${big?`data-map class="${S.zoom?.f?'near':''}"`:`data-zoom="${v}" role="button" tabindex="0" aria-label="放大${SIDE[v]}"`}><defs>${BQ[v].map((q,i)=>q[3]?`<clipPath id="${id}-${i}"><rect x="${q[3][0]}" y="${q[3][1]}" width="${q[3][2]}" height="${q[3][3]}"/></clipPath>`:'').join('')}<linearGradient id="${id}-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#12233f" stop-opacity=".28"/></linearGradient><clipPath id="${id}-n"><rect x="${x}" y="238" width="642" height="1130"/></clipPath></defs><path class="base" d="M${x+284} 200h75v60h-75z"/><path class="base" d="${BW[v]}" clip-path="url(#${id}-n)"/>${BQ[v].map(part).join('')}${v?'':`<g class="fc">${HEAD.x}</g>`}</svg>`};
 const lr=v=>`<div class="lr"><span>${v?'左':'右'}</span><span>${v?'右':'左'}</span></div>`;
-const maps=()=>{const Z=S.zoom;return Z?`<div class="zb"><button class="ok" data-zall>看全身</button><button class="ok" data-zv>換${SIDE[1-Z.v]}</button><button class="ok" data-zh>換${HALF[1-Z.h]}</button></div><h2 style="text-align:center">${SIDE[Z.v]}${HALF[Z.h]}</h2><div class="maps big">${body(Z.v,Z.h)}</div>${lr(Z.v)}`:`<div class="maps">${[0,1].map(v=>`<figure><figcaption>${SIDE[v]}</figcaption>${body(v)}${lr(v)}</figure>`).join('')}</div>`};
+const maps=()=>{const Z=S.zoom;return Z?`<div class="zb"><button class="ok" data-zall>看全身</button><button class="ok" data-zv>換${SIDE[1-Z.v]}</button><button class="ok" data-zh>換${HALF[1-Z.h]}</button></div><h2 style="text-align:center">${SIDE[Z.v]}${HALF[Z.h]}</h2><div class="zt">${Z.f?'<span>用手指拖，可以移動</span><button class="ok" data-zout>縮小</button>':'<span>太小不好點？點兩下可以再放大</span>'}</div><div class="maps big">${body(Z.v,Z.h)}</div>${Z.f?'':lr(Z.v)}`:`<div class="maps">${[0,1].map(v=>`<figure><figcaption>${SIDE[v]}</figcaption>${body(v)}${lr(v)}</figure>`).join('')}</div>`};
 const sheet=()=>{const q=S.pick;if(!q)return'';const n=q.a.length,names=`<p class="pk">${q.a.map(x=>e(x.t)).join('、')}</p>`;
 if(!q.go)return `<section class="sheet bar1" aria-label="選部位"><button class="x" data-close aria-label="全部取消">×</button><div><b role="status">已選 ${n} 個部位</b>${names}</div><button class="fin" data-pgo>下一步</button></section>`;
 return `<section class="sheet" aria-label="記錄不舒服"><h2>${n} 個部位<button class="x" data-close aria-label="關閉">×</button></h2>${names}<button class="ok" data-pback>改部位</button><h3>怎麼不舒服（可複選）</h3><div class="chips">${FEEL.map(f=>`<button class="${q.f.includes(f)?'on':''}" data-feel="${f}" aria-pressed="${q.f.includes(f)}">${f}</button>`).join('')}</div><h3>程度</h3><div class="chips">${[1,2,3].map(l=>`<button class="${q.lv===l?'on':''}" data-lv="${l}" aria-pressed="${q.lv===l}">${LV[l]}</button>`).join('')}</div><form class="add" data-a="pain"><input id="in-pain" aria-label="補充狀況" placeholder="補充狀況（可不填）" value="${e(S.d['in-pain']||'')}"><button>記下來</button></form></section>`};
@@ -316,19 +315,10 @@ const next=c=>`<h3>接下來要完成</h3>`+P('next').filter(i=>i.c===c).map(i=>
 const row=(i,p)=>`<div class="row"><button class="chk ${dn(i)?'on':''}" data-k="${i.id}" aria-pressed="${!!dn(i)}"><span class="box"></span><span><span class="t">${e(i.t)}</span>${i.s?`<small>${e(i.s)}</small>`:''}${p===1?`<small>${e(i.w||'')}</small>`:tag(i)}</span></button>${i.plan||!/^(focus|misc)$/.test(i.home)?'':`<button class="x" data-x="${i.id}" aria-label="刪除${e(i.t)}">×</button>`}</div>`;
 const big=a=>`<div class="big">${a.map(i=>`<button class="${dn(i)?'on':''}" data-k="${i.id}" aria-pressed="${!!dn(i)}">${e(i.t)}</button>`).join('')}</div>`;
 const TL=['早上','白天','晚上','睡前'],cur=()=>{const h=new Date().getHours()+new Date().getMinutes()/60;return h<3||h>=21?3:h<11?0:h<17.5?1:2};
-const isOpen=k=>S.open?.[k]??(k.startsWith('bs')?k==='bs'+bagNow():{am:0,pm:2}[k]===cur());
+const isOpen=k=>S.open?.[k]??({am:0,pm:2}[k]===cur());
 const seg=(p,cls,body,t=1)=>{const c=cur();return `<section class="b tl ${cls} ${p===c?'now':p<c?'gone':''}" ${p===c&&t?'aria-current="time"':''}><div class="rail" >${t?`<b>${TL[p]}</b>${p===c?'<span class="nw">現在</span>':''}`:''}</div><div class="tb">${body}</div></section>`};
 const fold=(k,t,a,body)=>{const o=isOpen(k),n=a.filter(dn).length;return `<button class="fold" data-f="${k}" aria-expanded="${o}"><b>${t}</b><span>${n===a.length?'完成':n+'／'+a.length}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>${o?body:''}`};
 const add=(k,p)=>`<form class="add" data-a="${k}"><input id="in-${k}" aria-label="${p}" placeholder="${p}" value="${e(S.d['in-'+k]||'')}"><button>加入</button></form>`;
-// 避難包：清單在 bag.js，打勾存在 app/bag
-const bagL=()=>window.BAG?.(DATA.app.get('bag')?.n)||[],bagD=()=>DATA.app.get('bag')?.done||[],bagNow=()=>bagL().findIndex(g=>g.l.some(i=>!bagD().includes(i.id)));
-const bag=()=>{const L=bagL(),D=bagD(),A=L.flatMap(g=>g.l),c=l=>l.filter(i=>D.includes(i.id)).length,n=c(A),x=A.find(i=>!D.includes(i.id));if(!A.length)return '';
-const f=(k,t,l,b,tag)=>`<button class="fold" data-f="${k}" aria-expanded="${isOpen(k)}"><${tag}>${t}</${tag}><span>${c(l)===l.length?'完成':c(l)+'／'+l.length}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>${isOpen(k)?b():''}`;
-return `<div class="bag">${f('bag','避難包',A,()=>`<small>${x?`下一件：${x.t}（${x.q}）`:'全部準備好了，放門口，每半年檢查一次'}</small>${L.map((g,j)=>`<div class="bs">${f('bs'+j,`${j+1}. ${g.t}`,g.l,()=>g.l.map(i=>{const o=D.includes(i.id);return `<div class="row"><button class="chk ${o?'on':''}" data-bg="${i.id}" aria-pressed="${o}"><span class="box"></span><span><span class="t">${i.t}</span><small>${i.q}${i.s?'，'+i.s:''}</small></span></button></div>`}).join(''),'b')}</div>`).join('')}${DATA.app.get('bag')?.sid?`<div class="ctl"><button data-bagshare="1">和家人一起準備</button></div><small style="margin-top:8px">${{ok:'已同步',wait:'等待同步',off:'目前連不上同步，會先存著'}[bagS]||'同步中'}。拿到連結的人可以一起打勾，看不到你的其他待辦</small>`:`<form class="add" data-a="bagid"><input id="in-bagid" autocomplete="off" autocapitalize="off" aria-label="同步網址" placeholder="貼上同步網址" value="${e(S.d['in-bagid']||'')}"><button>開始同步</button></form>`}<div class="ctl"><button data-bagshare>傳空白清單</button></div><small style="margin-top:8px">空白清單不會同步，看不到你的進度</small>`,'b')}<div class="bar" style="--c:var(--ink)"><i style="width:${n/A.length*100}%"></i></div></div>`};
-// 避難包同步點（bag-sync.gs），代號存在 app/bag 的 sid，不寫在公開的程式裡
-let bagS='',bagC=null;
-const bagPut=x=>put('app','bag',{...DATA.app.get('bag'),...x}),bagLink=()=>{const id=DATA.app.get('bag')?.sid;if(!id||!window.BAGSYNC)return null;if(bagC?.id!==id)bagC=BAGSYNC(id,r=>{const b=DATA.app.get('bag')||{},done=Object.keys(r.done).sort(),n=r.n||b.n;if(b.sid!==id)return;if(!same(done,[...(b.done||[])].sort())||!same(n||0,b.n||0)){bagPut({done,...(n?{n}:{})});refresh()}},t=>{if(t!==bagS){bagS=t;refresh()}});return bagC};
-const bagPoll=()=>{if(ready&&!document.hidden&&S.tab===0)bagLink()?.sync()};setInterval(bagPoll,20000);setTimeout(bagPoll,4000);document.addEventListener('visibilitychange',()=>setTimeout(bagPoll,1500));
 const its=()=>list('items').filter(show).sort((a,b)=>(a.o||0)-(b.o||0)),H=k=>its().filter(i=>i.home===k&&(!i.day||i.day<=today())),P=k=>its().filter(i=>i.plan===k);
 const head=(t,s)=>`<section class="b sun"><h1>${t}</h1><small>${s}</small></section>`;
 const notes=(k,p)=>add(k,p)+(recent('notes').filter(n=>n.k===k).map(n=>`<div class="row"><span class="chk"><span>${e(n.n)}<small>${md(n.day)}</small></span></span><button class="x" data-n="${n.id}" aria-label="刪除這則">×</button></div>`).join('')||'<p style="margin-top:16px"><small>還沒有紀錄</small></p>');
@@ -339,7 +329,7 @@ const eng=()=>list('days').filter(d=>d.done?.includes('w1')).length/2;
 const pages=[
 ()=>{const f=H('focus');return `<section class="b sun"><small id="sync">${store.status()}</small><h1>${md(today())} 週${'日一二三四五六'[new Date(today()+'T12:00').getDay()]}</h1><h2 style="margin-top:18px">今天重點</h2>${f.map(i=>row(i)).join('')}${f.length<2?add('focus','再加一件，最多兩件'):''}</section>
 ${seg(0,'sky',`${rise()}${fold('am','晨間固定項目',H('am'),am())}`)}
-${seg(1,'day',`${nap()}${H('misc').map(i=>i.id==='pose'?poseRow(i):row(i)).join('')}${add('misc','新增事項')}${bag()}`)}
+${seg(1,'day',`${nap()}${H('misc').map(i=>i.id==='pose'?poseRow(i):row(i)).join('')}${add('misc','新增事項')}`)}
 ${seg(1,'meal',diet(),0)}
 ${seg(2,'night',fold('pm','晚間固定項目',pm(),pm().map(i=>row(i)).join('')))}
 ${seg(3,'bed',bed())}`},
@@ -399,7 +389,15 @@ const on=!!(day().kg&&day().fat);mark('a3',on);wake();
 const q=document.querySelector('[data-k=a3]');q.classList.toggle('on',on);q.setAttribute('aria-pressed',on);stale=true;setTimeout(()=>{if(stale)refresh()},500);
 const a=H('am'),c=a.filter(dn).length;document.querySelector('[data-f=am] span').textContent=c===a.length?'完成':c+'／'+a.length});
 const zoom=(el,y)=>{const q=el.getBoundingClientRect();S.zoom={v:+el.dataset.zoom,h:y==null||(y-q.top)/q.height<.54?0:1};draw()};
-document.addEventListener('click',ev=>{const zm=ev.target.closest('[data-zoom]');if(zm){zoom(zm,ev.clientY);return}if(ev.target.closest('[data-map]')){const el=near(ev);if(el)choose(el);return}const b=ev.target.closest('button');if(!b)return;const d=b.dataset;if(S.run)sound();if('ring' in d){sound();ring('go');return}
+const toMap=(svg,x,y)=>{const q=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM().inverse());return [q.x,q.y]};
+let tap0=null,drag=null,slid=0,opened=-999;
+const twice=ev=>{const t=tap0;tap0=null;const svg=document.querySelector('[data-map]');if(!svg)return false;
+if(t&&ev.timeStamp-t.at<350&&Math.hypot(ev.clientX-t.x,ev.clientY-t.y)<30){S.pick=t.pick;S.zoom={v:S.zoom.v,h:S.zoom.h,...(S.zoom.f?{}:{f:t.p})};draw();return true}
+if(svg.contains(ev.target))tap0={at:ev.timeStamp,x:ev.clientX,y:ev.clientY,pick:S.pick,p:toMap(svg,ev.clientX,ev.clientY)};return false};
+document.addEventListener('pointerdown',ev=>{drag=null;if(S.zoom?.f&&ev.isPrimary&&ev.target.closest('[data-map]'))drag={x:ev.clientX,y:ev.clientY,f:[...S.zoom.f],on:false}});
+document.addEventListener('pointermove',ev=>{if(!drag||!ev.isPrimary||!S.zoom?.f)return;const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;if(!drag.on&&Math.hypot(dx,dy)<9)return;drag.on=true;const svg=document.querySelector('[data-map]');if(!svg)return;const k=svg.getScreenCTM().a;S.zoom.f=[drag.f[0]-dx/k,drag.f[1]-dy/k];svg.setAttribute('viewBox',vbox(S.zoom.v,S.zoom.h))});
+['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,ev=>{if(drag?.on){slid=ev.timeStamp;tap0=null}drag=null}));
+document.addEventListener('click',ev=>{if(slid&&ev.timeStamp-slid<80&&ev.target.closest('[data-map]')){slid=0;return}if(ev.detail&&ev.timeStamp-opened<350)return;if(ev.detail&&twice(ev))return;const zm=ev.target.closest('[data-zoom]');if(zm){zoom(zm,ev.clientY);opened=ev.timeStamp;return}if(ev.target.closest('[data-map]')){const el=near(ev);if(el)choose(el);return}const b=ev.target.closest('button');if(!b)return;const d=b.dataset;if(S.run)sound();if('ring' in d){sound();ring('go');return}
 if('go' in d){go();return}if(d.r){ctl(d.r);return}
 if(d.t){S.pick=null;S.tab=+d.t;draw();scrollTo(0,0);return}
 if(d.k==='a5'){S.tab=2;draw();scrollTo(0,0);return}
@@ -423,7 +421,7 @@ else if(d.lx){if(S.sw===d.lx)swClear();put('log',d.lx,null);wake()}
 else if('skip' in d)skip();
 else if('up' in d)up();
 else if('awadd' in d)setDay({awake:[...(day().awake?.length?day().awake:[['','']]),['','']]});else if('awx' in d)setDay(slept({...day(),awake:(day().awake||[]).filter((_,i)=>i!==+d.awx)}));
-else if('zall' in d)S.zoom=null;else if('zv' in d)S.zoom={...S.zoom,v:1-S.zoom.v};else if('zh' in d)S.zoom={...S.zoom,h:1-S.zoom.h};
+else if('zall' in d)S.zoom=null;else if('zout' in d)S.zoom={v:S.zoom.v,h:S.zoom.h};else if('zv' in d)S.zoom={h:S.zoom.h,v:1-S.zoom.v};else if('zh' in d)S.zoom={v:S.zoom.v,h:1-S.zoom.h};
 else if('unup' in d){const{wake,prev,sleep,...D}=day();if(prev&&!bedAt())put('app','now',{bed:prev,at:Date.now()-36e6});put('days',today(),D)}
 else if('bed' in d)put('app','now',{bed:now(),at:Date.now()});
 else if('unbed' in d)put('app','now',{bed:'',at:0});
@@ -435,13 +433,11 @@ else if(d.lv)S.pick.lv=+d.lv;
 else if(d.ok){const x=DATA.pain.get(d.ok);put('pain',d.ok,{...x,ok:!x.ok})}
 else if(d.px)put('pain',d.px,null);
 else if(d.x)put('items',d.x,null);
-else if('bagshare' in d){window.BAGSHARE(t=>{say(t);setTimeout(()=>say(''),8000)},d.bagshare&&DATA.app.get('bag')?.sid);return}
-else if(d.bg){const a=bagD(),o=a.includes(d.bg);bagPut({done:o?a.filter(x=>x!==d.bg):[...a,d.bg]});bagLink()?.put({[d.bg]:!o})}
 else if(d.n)put('notes',d.n,null);
 else if(d.m){const[k,s]=d.m.split(':'),st=N.find(n=>n[0]===k)[3];v=day()[k];setDay({[k]:v==null&&k==='sleep'?7:Math.max(0,Math.round(((v||0)+s*st)*10)/10)})}
 else if(d.f)S.open={...S.open,[d.f]:!isOpen(d.f)};
 else return;
-const q=['diet','k','bg','m','t','f','feel','lv','ok','c','min','eo','st','cf','pool'].map(a=>d[a]&&`[data-${a}="${d[a]}"]`).find(Boolean);draw();if(q)document.querySelector(q)?.focus({preventScroll:true})});
+const q=['diet','k','m','t','f','feel','lv','ok','c','min','eo','st','cf','pool'].map(a=>d[a]&&`[data-${a}="${d[a]}"]`).find(Boolean);draw();if(q)document.querySelector(q)?.focus({preventScroll:true})});
 document.addEventListener('input',ev=>{const I=ev.target.id;S.d[I]=ev.target.value;if(I.startsWith('sw-')){document.querySelectorAll('[data-a=swim] input').forEach(x=>x.setCustomValidity(''));$('sw-pace').textContent=swPace()}});
 document.addEventListener('submit',ev=>{ev.preventDefault();if(ev.target.dataset.a==='swim'){const n=k=>{const v=String(sv(k)).trim();return v===''?0:/^\d+$/.test(v)?+v:NaN},bad=(k,t)=>{const x=$('sw-'+k);x.setCustomValidity(t);x.reportValidity()},D=n('dist'),M=n('min'),C=n('sec'),L=n('long');
 if(!/^\d{4}-\d\d-\d\d$/.test(sv('day'))||sv('day')>today())return bad('day','請選今天或以前的日期');if(!(D>0&&D<=20000))return bad('dist','請輸入總距離，例如 1000');if(!(M>=0&&M<=600))return bad('min','請輸入分鐘數');if(!(C>=0&&C<60))return bad('sec','請輸入 0 到 59');if(!(L>=0&&L<=D))return bad('long','不能超過總距離');
@@ -449,7 +445,6 @@ const old=S.sw&&DATA.log.get(S.sw);put('log',S.sw||uid(),{c:4,day:sv('day'),pool
 const k=ev.target.dataset.a,v=$('in-'+k).value.trim();
 if(k==='pain'){const{a,f,lv}=S.pick,at=Date.now();a.forEach((x,i)=>put('pain',uid()+i,{...x,f,lv,n:v,day:today(),at:at-i}));S.pick=null;S.d['in-pain']='';draw();return}
 if(!v)return;
-if(k==='bagid'){const id=BAGID(v);if(!id){$('in-bagid').setCustomValidity('網址不對，要有 script.google.com 那一整串');$('in-bagid').reportValidity();$('in-bagid').setCustomValidity('');return}document.activeElement?.blur();S.d['in-bagid']='';bagPut({sid:id});bagLink().put(Object.fromEntries(bagD().map(x=>[x,true])),DATA.app.get('bag').n||{a:2,k:1,b:1,e:0,p:0});draw();return}
 if(k==='son'||k==='head')put('notes',uid(),{k,n:v,day:today(),at:Date.now()});else put('items','u'+uid(),{t:v,home:k,o:Date.now(),...(k==='focus'?{day:today()}:{})});S.d['in-'+k]='';draw();$('in-'+k)?.focus()});
 const h=window.claude?.hot;h?.snapshot?.(()=>({v:2,s:S}));
 const start=d=>{if(d?.v===2)S={...S,...d.s};draw();open();if(S.run){Q=steps();if(!S.run.ask)S.run.pause=true;showRun()}};
