@@ -49,6 +49,18 @@ b&&['43','尿布、濕紙巾、奶粉','1 週份',''],
 ['57','口罩、酒精、消毒濕紙巾','1 週份',''],
 ['42','衛生紙、塑膠袋、保鮮膜、膠帶','1 週份','']]]
 ].filter(Boolean).map(([t,s,l])=>({t,s,l:l.filter(Boolean).map(([id,t,q,s,x])=>({id,t,q,s,x}))}))};
-window.BAGSHARE=async done=>{const url=new URL('bag.html',location.origin+location.pathname).href;
-try{if(navigator.share){await navigator.share({title:'避難包準備順序',text:'照順序準備避難包，可以打勾看進度',url});return}}catch(x){if(x.name==='AbortError')return}
+window.BAGSHARE=async(done,id)=>{const url=new URL('bag.html',location.origin+location.pathname).href+(id?'#'+id:'');
+try{if(navigator.share){await navigator.share({title:'避難包準備順序',text:id?'一起準備避難包，打勾會同步':'照順序準備避難包，可以打勾看進度',url});return}}catch(x){if(x.name==='AbortError')return}
 try{await navigator.clipboard.writeText(url);done('連結已複製，貼給對方就可以')}catch{done('請複製這個連結：'+url)}};
+// 從網址或代號取出同步點代號
+window.BAGID=t=>/(AKfycb[\w-]{20,})/.exec(String(t||''))?.[1]||'';
+// 和同步點對齊：變更先排隊存在裝置裡，連上後送出。apply 收到 {done:{},n}
+window.BAGSYNC=(id,apply,state=()=>{})=>{const K='bagq-'+id;let q={set:{}},run=false,again=false,t;try{q=JSON.parse(localStorage.getItem(K))||q}catch{}
+const keep=()=>{try{localStorage.setItem(K,JSON.stringify(q))}catch{}},waiting=()=>!!(q.n||Object.keys(q.set).length);
+const sync=async()=>{if(run){again=true;return}run=true;again=false;const sent=JSON.parse(JSON.stringify(q));
+try{const r=await fetch(`https://script.google.com/macros/s/${id}/exec`,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(sent),signal:AbortSignal.timeout?.(25000)}),j=await r.json();
+if(!j.done)throw j;for(const k in sent.set)if(q.set[k]===sent.set[k])delete q.set[k];if(JSON.stringify(q.n)===JSON.stringify(sent.n))delete q.n;keep();
+const d={...j.done};for(const k in q.set)if(q.set[k])d[k]=1;else delete d[k];apply({done:d,n:q.n||j.n});state(waiting()?'wait':'ok')}catch{state('off')}finally{run=false;if(again)soon()}};
+const soon=()=>{clearTimeout(t);t=setTimeout(sync,500)};
+addEventListener('online',sync);
+return{id,sync,put:(set,n)=>{Object.assign(q.set,set);if(n)q.n=n;keep();state('wait');soon()}}};

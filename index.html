@@ -324,7 +324,11 @@ const add=(k,p)=>`<form class="add" data-a="${k}"><input id="in-${k}" aria-label
 const bagL=()=>window.BAG?.(DATA.app.get('bag')?.n)||[],bagD=()=>DATA.app.get('bag')?.done||[],bagNow=()=>bagL().findIndex(g=>g.l.some(i=>!bagD().includes(i.id)));
 const bag=()=>{const L=bagL(),D=bagD(),A=L.flatMap(g=>g.l),c=l=>l.filter(i=>D.includes(i.id)).length,n=c(A),x=A.find(i=>!D.includes(i.id));if(!A.length)return '';
 const f=(k,t,l,b,tag)=>`<button class="fold" data-f="${k}" aria-expanded="${isOpen(k)}"><${tag}>${t}</${tag}><span>${c(l)===l.length?'完成':c(l)+'／'+l.length}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>${isOpen(k)?b():''}`;
-return `<div class="bag">${f('bag','避難包',A,()=>`<small>${x?`下一件：${x.t}（${x.q}）`:'全部準備好了，放門口，每半年檢查一次'}</small>${L.map((g,j)=>`<div class="bs">${f('bs'+j,`${j+1}. ${g.t}`,g.l,()=>g.l.map(i=>{const o=D.includes(i.id);return `<div class="row"><button class="chk ${o?'on':''}" data-bg="${i.id}" aria-pressed="${o}"><span class="box"></span><span><span class="t">${i.t}</span><small>${i.q}${i.s?'，'+i.s:''}</small></span></button></div>`}).join(''),'b')}</div>`).join('')}<div class="ctl"><button data-bagshare>分享給別人</button></div><small style="margin-top:8px">分享的是空白清單，看不到你的進度和其他待辦</small>`,'b')}<div class="bar" style="--c:var(--ink)"><i style="width:${n/A.length*100}%"></i></div></div>`};
+return `<div class="bag">${f('bag','避難包',A,()=>`<small>${x?`下一件：${x.t}（${x.q}）`:'全部準備好了，放門口，每半年檢查一次'}</small>${L.map((g,j)=>`<div class="bs">${f('bs'+j,`${j+1}. ${g.t}`,g.l,()=>g.l.map(i=>{const o=D.includes(i.id);return `<div class="row"><button class="chk ${o?'on':''}" data-bg="${i.id}" aria-pressed="${o}"><span class="box"></span><span><span class="t">${i.t}</span><small>${i.q}${i.s?'，'+i.s:''}</small></span></button></div>`}).join(''),'b')}</div>`).join('')}${DATA.app.get('bag')?.sid?`<div class="ctl"><button data-bagshare="1">和家人一起準備</button></div><small style="margin-top:8px">${{ok:'已同步',wait:'等待同步',off:'目前連不上同步，會先存著'}[bagS]||'同步中'}。拿到連結的人可以一起打勾，看不到你的其他待辦</small>`:`<form class="add" data-a="bagid"><input id="in-bagid" autocomplete="off" autocapitalize="off" aria-label="同步網址" placeholder="貼上同步網址" value="${e(S.d['in-bagid']||'')}"><button>開始同步</button></form>`}<div class="ctl"><button data-bagshare>傳空白清單</button></div><small style="margin-top:8px">空白清單不會同步，看不到你的進度</small>`,'b')}<div class="bar" style="--c:var(--ink)"><i style="width:${n/A.length*100}%"></i></div></div>`};
+// 避難包同步點（bag-sync.gs），代號存在 app/bag 的 sid，不寫在公開的程式裡
+let bagS='',bagC=null;
+const bagPut=x=>put('app','bag',{...DATA.app.get('bag'),...x}),bagLink=()=>{const id=DATA.app.get('bag')?.sid;if(!id||!window.BAGSYNC)return null;if(bagC?.id!==id)bagC=BAGSYNC(id,r=>{const b=DATA.app.get('bag')||{},done=Object.keys(r.done).sort(),n=r.n||b.n;if(b.sid!==id)return;if(!same(done,[...(b.done||[])].sort())||!same(n||0,b.n||0)){bagPut({done,...(n?{n}:{})});refresh()}},t=>{if(t!==bagS){bagS=t;refresh()}});return bagC};
+const bagPoll=()=>{if(ready&&!document.hidden&&S.tab===0)bagLink()?.sync()};setInterval(bagPoll,20000);setTimeout(bagPoll,4000);document.addEventListener('visibilitychange',()=>setTimeout(bagPoll,1500));
 const its=()=>list('items').filter(show).sort((a,b)=>(a.o||0)-(b.o||0)),H=k=>its().filter(i=>i.home===k&&(!i.day||i.day<=today())),P=k=>its().filter(i=>i.plan===k);
 const head=(t,s)=>`<section class="b sun"><h1>${t}</h1><small>${s}</small></section>`;
 const notes=(k,p)=>add(k,p)+(recent('notes').filter(n=>n.k===k).map(n=>`<div class="row"><span class="chk"><span>${e(n.n)}<small>${md(n.day)}</small></span></span><button class="x" data-n="${n.id}" aria-label="刪除這則">×</button></div>`).join('')||'<p style="margin-top:16px"><small>還沒有紀錄</small></p>');
@@ -431,8 +435,8 @@ else if(d.lv)S.pick.lv=+d.lv;
 else if(d.ok){const x=DATA.pain.get(d.ok);put('pain',d.ok,{...x,ok:!x.ok})}
 else if(d.px)put('pain',d.px,null);
 else if(d.x)put('items',d.x,null);
-else if('bagshare' in d){window.BAGSHARE(t=>{say(t);setTimeout(()=>say(''),8000)});return}
-else if(d.bg){const a=bagD();put('app','bag',{...DATA.app.get('bag'),done:a.includes(d.bg)?a.filter(x=>x!==d.bg):[...a,d.bg]})}
+else if('bagshare' in d){window.BAGSHARE(t=>{say(t);setTimeout(()=>say(''),8000)},d.bagshare&&DATA.app.get('bag')?.sid);return}
+else if(d.bg){const a=bagD(),o=a.includes(d.bg);bagPut({done:o?a.filter(x=>x!==d.bg):[...a,d.bg]});bagLink()?.put({[d.bg]:!o})}
 else if(d.n)put('notes',d.n,null);
 else if(d.m){const[k,s]=d.m.split(':'),st=N.find(n=>n[0]===k)[3];v=day()[k];setDay({[k]:v==null&&k==='sleep'?7:Math.max(0,Math.round(((v||0)+s*st)*10)/10)})}
 else if(d.f)S.open={...S.open,[d.f]:!isOpen(d.f)};
@@ -445,6 +449,7 @@ const old=S.sw&&DATA.log.get(S.sw);put('log',S.sw||uid(),{c:4,day:sv('day'),pool
 const k=ev.target.dataset.a,v=$('in-'+k).value.trim();
 if(k==='pain'){const{a,f,lv}=S.pick,at=Date.now();a.forEach((x,i)=>put('pain',uid()+i,{...x,f,lv,n:v,day:today(),at:at-i}));S.pick=null;S.d['in-pain']='';draw();return}
 if(!v)return;
+if(k==='bagid'){const id=BAGID(v);if(!id){$('in-bagid').setCustomValidity('網址不對，要有 script.google.com 那一整串');$('in-bagid').reportValidity();$('in-bagid').setCustomValidity('');return}document.activeElement?.blur();S.d['in-bagid']='';bagPut({sid:id});bagLink().put(Object.fromEntries(bagD().map(x=>[x,true])),DATA.app.get('bag').n||{a:2,k:1,b:1,e:0,p:0});draw();return}
 if(k==='son'||k==='head')put('notes',uid(),{k,n:v,day:today(),at:Date.now()});else put('items','u'+uid(),{t:v,home:k,o:Date.now(),...(k==='focus'?{day:today()}:{})});S.d['in-'+k]='';draw();$('in-'+k)?.focus()});
 const h=window.claude?.hot;h?.snapshot?.(()=>({v:2,s:S}));
 const start=d=>{if(d?.v===2)S={...S,...d.s};draw();open();if(S.run){Q=steps();if(!S.run.ask)S.run.pause=true;showRun()}};

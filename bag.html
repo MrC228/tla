@@ -75,11 +75,11 @@ h2{font-size:23px;line-height:1.25;font-weight:900}.sh p{grid-column:2/4;color:v
 <p class="src">物品依<a href="https://prepare.mnd.gov.tw/">《當危機來臨時：臺灣全民安全指引》（小橘書）</a>整理。標「另外建議」的不在書裡；除了水量，多數數量是估計，請依自己家調整。這不是政府製作的網頁。</p></main>
 <script src="bag.js"></script>
 <script>{
-const $=i=>document.getElementById(i),KEY='bag-share';
+const $=i=>document.getElementById(i),ID=BAGID(location.hash),KEY='bag-share'+(ID?'-'+ID:'');
 let st={done:{},n:{a:2,k:0,b:0,e:0,p:0}},ok=true;try{const o=JSON.parse(localStorage.getItem(KEY));if(o)st={done:o.done||{},n:{...st.n,...o.n}}}catch{ok=false}
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{ok=false}tell()},tell=()=>$('note').textContent=ok?'進度只存在你這台裝置，別人看不到':'這個瀏覽器不能存進度，請改用 Safari 或 Chrome 開';
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{ok=false}tell()},tell=()=>$('note').textContent=ID?{ok:'已同步，一起準備的人都看得到',wait:'正在同步',off:'目前連不上，會先存著，連上再同步'}[sy]||'讀取進度中':ok?'進度只存在你這台裝置，別人看不到':'這個瀏覽器不能存進度，請改用 Safari 或 Chrome 開';
 const W=[['a','大人'],['k','大一點的小孩'],['b','包尿布的小孩'],['e','長輩'],['p','寵物']];
-let S,all,next;
+let S,all,next,sy='';const C=ID?BAGSYNC(ID,r=>{const n={...st.n,...r.n},w=JSON.stringify(n)!==JSON.stringify(st.n);st={done:r.done,n};w?build():draw();keep()},t=>{sy=t;tell()}):null;
 function build(){S=BAG(st.n);all=S.flatMap((g,n)=>g.l.map(i=>({...i,n})));
 $('who').innerHTML=W.map(([k,t])=>`<div><span>${t}</span><button data-w="${k}:-1" aria-label="${t}減少">−</button><output>${st.n[k]}</output><button data-w="${k}:1" aria-label="${t}增加">+</button></div>`).join('');
 $('steps').innerHTML=S.map((g,n)=>`<section><div class="sh"><i>${n+1}</i><h2>${g.t}</h2><strong id="s${n}"></strong><p>${g.s}</p></div><div class="bar"><div id="b${n}"></div></div><div class="items">${g.l.map(i=>`<label class="it" id="l${i.id}"><input type="checkbox" id="i${i.id}"><span><em>${i.q}</em><b>${i.t}</b>${i.s||i.x?`<small>${i.s}${i.x?`${i.s?'　':''}<i>另外建議</i>`:''}</small>`:''}</span></label>`).join('')}</div></section>`).join('');draw()}
@@ -87,11 +87,11 @@ function draw(){for(const i of all){$('i'+i.id).checked=!!st.done[i.id];$('l'+i.
 S.forEach((g,n)=>{const k=g.l.filter(i=>st.done[i.id]).length;$('s'+n).textContent=k===g.l.length?'完成':k+' / '+g.l.length;$('b'+n).style.width=k/g.l.length*100+'%'});
 const k=all.filter(i=>st.done[i.id]).length;$('pct').textContent=(k<all.length?Math.min(99,Math.round(k/all.length*100)):100)+'%';$('count').textContent=`${k} / ${all.length} 項完成`;$('fill').setAttribute('y',204-172*k/all.length);
 next=all.find(i=>!st.done[i.id]);$('ndone').hidden=!next;$('ndone').disabled=false;$('nstep').textContent=next?`下一件（第 ${next.n+1} 步）`:'';$('nname').textContent=next?next.t:'全部準備好了';$('ninfo').textContent=next?next.q:'放門口，半年後再檢查一次'}
-const set=(id,v)=>{if(v)st.done[id]=1;else delete st.done[id];draw();keep()};
+const set=(id,v)=>{if(v)st.done[id]=1;else delete st.done[id];draw();keep();C?.put({[id]:!!v})};
 $('steps').addEventListener('change',e=>set(e.target.id.slice(1),e.target.checked));
 $('ndone').addEventListener('click',()=>next&&set(next.id,true));
 $('hide').addEventListener('change',e=>$('list').classList.toggle('hide',e.target.checked));
-$('who').addEventListener('click',e=>{const w=e.target.dataset.w;if(!w)return;const[k,v]=w.split(':');st.n[k]=Math.min(9,Math.max(k==='a'?1:0,st.n[k]+ +v));build();keep();document.querySelector(`[data-w="${w}"]`).focus()});
-$('share').addEventListener('click',()=>BAGSHARE(t=>{$('share').textContent=t}));
-build();tell();
+$('who').addEventListener('click',e=>{const w=e.target.dataset.w;if(!w)return;const[k,v]=w.split(':');st.n[k]=Math.min(9,Math.max(k==='a'?1:0,st.n[k]+ +v));build();keep();C?.put({},st.n);document.querySelector(`[data-w="${w}"]`).focus()});
+$('share').addEventListener('click',()=>BAGSHARE(t=>{$('share').textContent=t},ID));
+build();tell();addEventListener('hashchange',()=>location.reload());if(C){$('share').textContent='邀請家人一起準備';C.sync();setInterval(()=>{if(!document.hidden)C.sync()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)C.sync()})}
 }</script></body></html>
