@@ -83,6 +83,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;backgroun
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.two figure{margin:0;text-align:center;color:#171a2b}.two img{width:100%;height:auto;max-height:200px;object-fit:contain;display:block}.two figcaption{font-size:16px}.two.wide{padding:8px}.two.runpic{height:min(24vh,220px);width:min(100vw - 40px,460px);max-width:none;margin:auto}.two.runpic figure{height:100%;display:flex;flex-direction:column}.two.runpic img{flex:1;min-height:0;height:0}.how{font-size:17px;padding-bottom:12px}.run .how{font-size:17px;line-height:1.45;max-width:460px;margin:0 auto;padding:0}.run.rest .rep:empty{display:none}
 .val .t2{width:66px}[data-a=swim] .val>span:last-child{width:auto;min-width:28px;white-space:nowrap}.val input[type=date]{width:auto;font-size:18px}.val #sw-note{text-align:start}
 .poses{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.poses figure{margin:0;text-align:center}.poses img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--soft);border-radius:14px}
+.bag{margin-top:18px}.bs{border-top:1px solid var(--soft)}.bs .fold b{font-size:19px}.bs .row{padding-inline-start:6px}
 nav{position:fixed;inset:auto 0 0;display:flex;justify-content:center;background:var(--bg);border-top:1px solid var(--soft);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav button{flex:1;max-width:124px;min-height:66px;font-size:14px;padding:6px 0;color:var(--mute)}nav svg{display:block;margin:0 auto 3px;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav [aria-current]{color:var(--ink);font-weight:700}nav [aria-current] svg{fill:var(--sun)}
@@ -93,6 +94,7 @@ nav [aria-current]{color:var(--ink);font-weight:700}nav [aria-current] svg{fill:
 <main id="app"></main>
 <div id="run"></div>
 <nav id="nav" aria-label="頁面"></nav>
+<script src="bag.js"></script>
 <script>
 {
 const C={h:['健康','--health'],m:['財務','--money'],w:['職涯','--work']};
@@ -314,10 +316,15 @@ const next=c=>`<h3>接下來要完成</h3>`+P('next').filter(i=>i.c===c).map(i=>
 const row=(i,p)=>`<div class="row"><button class="chk ${dn(i)?'on':''}" data-k="${i.id}" aria-pressed="${!!dn(i)}"><span class="box"></span><span><span class="t">${e(i.t)}</span>${i.s?`<small>${e(i.s)}</small>`:''}${p===1?`<small>${e(i.w||'')}</small>`:tag(i)}</span></button>${i.plan||!/^(focus|misc)$/.test(i.home)?'':`<button class="x" data-x="${i.id}" aria-label="刪除${e(i.t)}">×</button>`}</div>`;
 const big=a=>`<div class="big">${a.map(i=>`<button class="${dn(i)?'on':''}" data-k="${i.id}" aria-pressed="${!!dn(i)}">${e(i.t)}</button>`).join('')}</div>`;
 const TL=['早上','白天','晚上','睡前'],cur=()=>{const h=new Date().getHours()+new Date().getMinutes()/60;return h<3||h>=21?3:h<11?0:h<17.5?1:2};
-const isOpen=k=>S.open?.[k]??({am:0,pm:2}[k]===cur());
+const isOpen=k=>S.open?.[k]??(k.startsWith('bs')?k==='bs'+bagNow():{am:0,pm:2}[k]===cur());
 const seg=(p,cls,body,t=1)=>{const c=cur();return `<section class="b tl ${cls} ${p===c?'now':p<c?'gone':''}" ${p===c&&t?'aria-current="time"':''}><div class="rail" >${t?`<b>${TL[p]}</b>${p===c?'<span class="nw">現在</span>':''}`:''}</div><div class="tb">${body}</div></section>`};
 const fold=(k,t,a,body)=>{const o=isOpen(k),n=a.filter(dn).length;return `<button class="fold" data-f="${k}" aria-expanded="${o}"><b>${t}</b><span>${n===a.length?'完成':n+'／'+a.length}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>${o?body:''}`};
 const add=(k,p)=>`<form class="add" data-a="${k}"><input id="in-${k}" aria-label="${p}" placeholder="${p}" value="${e(S.d['in-'+k]||'')}"><button>加入</button></form>`;
+// 避難包：清單在 bag.js，打勾存在 app/bag
+const bagL=()=>window.BAG?.(DATA.app.get('bag')?.n)||[],bagD=()=>DATA.app.get('bag')?.done||[],bagNow=()=>bagL().findIndex(g=>g.l.some(i=>!bagD().includes(i.id)));
+const bag=()=>{const L=bagL(),D=bagD(),A=L.flatMap(g=>g.l),c=l=>l.filter(i=>D.includes(i.id)).length,n=c(A),x=A.find(i=>!D.includes(i.id));if(!A.length)return '';
+const f=(k,t,l,b,tag)=>`<button class="fold" data-f="${k}" aria-expanded="${isOpen(k)}"><${tag}>${t}</${tag}><span>${c(l)===l.length?'完成':c(l)+'／'+l.length}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>${isOpen(k)?b():''}`;
+return `<div class="bag">${f('bag','避難包',A,()=>`<small>${x?`下一件：${x.t}（${x.q}）`:'全部準備好了，放門口，每半年檢查一次'}</small>${L.map((g,j)=>`<div class="bs">${f('bs'+j,`${j+1}. ${g.t}`,g.l,()=>g.l.map(i=>{const o=D.includes(i.id);return `<div class="row"><button class="chk ${o?'on':''}" data-bg="${i.id}" aria-pressed="${o}"><span class="box"></span><span><span class="t">${i.t}</span><small>${i.q}${i.s?'，'+i.s:''}</small></span></button></div>`}).join(''),'b')}</div>`).join('')}<div class="ctl"><button data-bagshare>分享給別人</button></div><small style="margin-top:8px">分享的是空白清單，看不到你的進度和其他待辦</small>`,'b')}<div class="bar" style="--c:var(--ink)"><i style="width:${n/A.length*100}%"></i></div></div>`};
 const its=()=>list('items').filter(show).sort((a,b)=>(a.o||0)-(b.o||0)),H=k=>its().filter(i=>i.home===k&&(!i.day||i.day<=today())),P=k=>its().filter(i=>i.plan===k);
 const head=(t,s)=>`<section class="b sun"><h1>${t}</h1><small>${s}</small></section>`;
 const notes=(k,p)=>add(k,p)+(recent('notes').filter(n=>n.k===k).map(n=>`<div class="row"><span class="chk"><span>${e(n.n)}<small>${md(n.day)}</small></span></span><button class="x" data-n="${n.id}" aria-label="刪除這則">×</button></div>`).join('')||'<p style="margin-top:16px"><small>還沒有紀錄</small></p>');
@@ -328,7 +335,7 @@ const eng=()=>list('days').filter(d=>d.done?.includes('w1')).length/2;
 const pages=[
 ()=>{const f=H('focus');return `<section class="b sun"><small id="sync">${store.status()}</small><h1>${md(today())} 週${'日一二三四五六'[new Date(today()+'T12:00').getDay()]}</h1><h2 style="margin-top:18px">今天重點</h2>${f.map(i=>row(i)).join('')}${f.length<2?add('focus','再加一件，最多兩件'):''}</section>
 ${seg(0,'sky',`${rise()}${fold('am','晨間固定項目',H('am'),am())}`)}
-${seg(1,'day',`${nap()}${H('misc').map(i=>i.id==='pose'?poseRow(i):row(i)).join('')}${add('misc','新增事項')}`)}
+${seg(1,'day',`${nap()}${H('misc').map(i=>i.id==='pose'?poseRow(i):row(i)).join('')}${add('misc','新增事項')}${bag()}`)}
 ${seg(1,'meal',diet(),0)}
 ${seg(2,'night',fold('pm','晚間固定項目',pm(),pm().map(i=>row(i)).join('')))}
 ${seg(3,'bed',bed())}`},
@@ -424,11 +431,13 @@ else if(d.lv)S.pick.lv=+d.lv;
 else if(d.ok){const x=DATA.pain.get(d.ok);put('pain',d.ok,{...x,ok:!x.ok})}
 else if(d.px)put('pain',d.px,null);
 else if(d.x)put('items',d.x,null);
+else if('bagshare' in d){window.BAGSHARE(t=>{say(t);setTimeout(()=>say(''),8000)});return}
+else if(d.bg){const a=bagD();put('app','bag',{...DATA.app.get('bag'),done:a.includes(d.bg)?a.filter(x=>x!==d.bg):[...a,d.bg]})}
 else if(d.n)put('notes',d.n,null);
 else if(d.m){const[k,s]=d.m.split(':'),st=N.find(n=>n[0]===k)[3];v=day()[k];setDay({[k]:v==null&&k==='sleep'?7:Math.max(0,Math.round(((v||0)+s*st)*10)/10)})}
 else if(d.f)S.open={...S.open,[d.f]:!isOpen(d.f)};
 else return;
-const q=['diet','k','m','t','f','feel','lv','ok','c','min','eo','st','cf','pool'].map(a=>d[a]&&`[data-${a}="${d[a]}"]`).find(Boolean);draw();if(q)document.querySelector(q)?.focus({preventScroll:true})});
+const q=['diet','k','bg','m','t','f','feel','lv','ok','c','min','eo','st','cf','pool'].map(a=>d[a]&&`[data-${a}="${d[a]}"]`).find(Boolean);draw();if(q)document.querySelector(q)?.focus({preventScroll:true})});
 document.addEventListener('input',ev=>{const I=ev.target.id;S.d[I]=ev.target.value;if(I.startsWith('sw-')){document.querySelectorAll('[data-a=swim] input').forEach(x=>x.setCustomValidity(''));$('sw-pace').textContent=swPace()}});
 document.addEventListener('submit',ev=>{ev.preventDefault();if(ev.target.dataset.a==='swim'){const n=k=>{const v=String(sv(k)).trim();return v===''?0:/^\d+$/.test(v)?+v:NaN},bad=(k,t)=>{const x=$('sw-'+k);x.setCustomValidity(t);x.reportValidity()},D=n('dist'),M=n('min'),C=n('sec'),L=n('long');
 if(!/^\d{4}-\d\d-\d\d$/.test(sv('day'))||sv('day')>today())return bad('day','請選今天或以前的日期');if(!(D>0&&D<=20000))return bad('dist','請輸入總距離，例如 1000');if(!(M>=0&&M<=600))return bad('min','請輸入分鐘數');if(!(C>=0&&C<60))return bad('sec','請輸入 0 到 59');if(!(L>=0&&L<=D))return bad('long','不能超過總距離');
